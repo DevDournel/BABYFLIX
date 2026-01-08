@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueFlix - Clone Netflix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-play-circle"></i>
+                <span>BABYFLIX</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-link active">Accueil</a>
+                <a href="#" class="nav-link">Séries</a>
+                <a href="#" class="nav-link">Films</a>
+                <a href="#" class="nav-link">Nouveautés</a>
+                <a href="#" class="nav-link">Ma liste</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button id="search-btn" class="nav-icon">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button id="mode-toggle" class="nav-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="user-btn">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+            </div>
+            
+            <!-- Menu burger pour mobile -->
+            <button id="burger-menu" class="burger-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#" class="mobile-link active">Accueil</a>
+            <a href="#" class="mobile-link">Séries</a>
+            <a href="#" class="mobile-link">Films</a>
+            <a href="#" class="mobile-link">Nouveautés</a>
+            <a href="#" class="mobile-link">Ma liste</a>
+            <a href="#" class="mobile-link">Paramètres</a>
+        </div>
+    </nav>
+
+    <!-- Section Hero -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">THE BLUE CROWN</h1>
+            <div class="hero-info">
+                <span class="hero-rating">
+                    <i class="fas fa-star"></i> 4.8
+                </span>
+                <span class="hero-year">2024</span>
+                <span class="hero-duration">2h 14min</span>
+                <span class="hero-quality">HD</span>
+            </div>
+            
+            <p class="hero-description">
+                Dans un monde futuriste dominé par une intelligence artificielle omniprésente, un groupe de rebelles tente de reprendre le contrôle de leur destin. Une épopée sci-fi palpitante avec des effets visuels à couper le souffle.
+            </p>
+            
+            <div class="hero-actions">
+                <button class="hero-btn play-btn">
+                    <i class="fas fa-play"></i> Lecture
+                </button>
+                <button class="hero-btn info-btn">
+                    <i class="fas fa-info-circle"></i> Plus d'infos
+                </button>
+            </div>
+        </div>
+        
+        <!-- Indicateur de défilement -->
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Section des catégories -->
+    <main class="main-content">
+        <!-- Catégorie 1 : Tendances actuelles -->
+        <section class="category">
+            <h2 class="category-title">Tendances actuelles</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="carousel">
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">L'Odyssée Bleue</h3>
+                            <p class="movie-desc">Aventure | 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Mystère à Venise</h3>
+                            <p class="movie-desc">Thriller | 2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w-800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Cyber Oasis</h3>
+                            <p class="movie-desc">Sci-Fi | 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Horizon Infini</h3>
+                            <p class="movie-desc">Drame | 2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1533616688419-b7a585564f70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">L'Éveil</h3>
+                            <p class="movie-desc">Fantastique | 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1560972550-aba3456b5564?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Les Oubliés</h3>
+                            <p class="movie-desc">Action | 2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Catégorie 2 : Continuerez à regarder -->
+        <section class="category">
+            <h2 class="category-title">Continuerez à regarder</h2>
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%"></div>
+                            </div>
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Deep Space</h3>
+                            <p class="movie-desc">Sci-Fi | Saison 2</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1551029506-0807df4e2031?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 30%"></div>
+                            </div>
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Code Secret</h3>
+                            <p class="movie-desc">Thriller | Épisode 4</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1595769812725-4c6564f70466?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 80%"></div>
+                            </div>
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Les Aventuriers</h3>
+                            <p class="movie-desc">Aventure | Saison 3</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%"></div>
+                            </div>
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Au-delà des étoiles</h3>
+                            <p class="movie-desc">Drame | Épisode 6</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 20%"></div>
+                            </div>
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Les Mystères de Paris</h3>
+                            <p class="movie-desc">Mystère | Saison 1</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Catégorie 3 : Recommandé pour vous -->
+        <section class="category">
+            <h2 class="category-title">Recommandé pour vous</h2>
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Rétro Gaming</h3>
+                            <p class="movie-desc">Documentaire | 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1551029506-0807df4e2031?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">L'Ombre du Passé</h3>
+                            <p class="movie-desc">Drame | 2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Star Wars: Nouvel Ordre</h3>
+                            <p class="movie-desc">Action | 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Matrix: Résurrection</h3>
+                            <p class="movie-desc">Sci-Fi | 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="movie-card">
+                        <div class="movie-poster" style="background-image: url('https://images.unsplash.com/photo-1533616688419-b7a585564f70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="movie-overlay">
+                                <button class="play-overlay">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">Les Gardiens de la Galaxie 3</h3>
+                            <p class="movie-desc">Action | 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Modal pour les informations du film -->
+        <div id="movie-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-body">
+                    <div class="modal-poster"></div>
+                    <div class="modal-info">
+                        <h2 id="modal-title"></h2>
+                        <div class="modal-details">
+                            <span id="modal-rating"></span>
+                            <span id="modal-year"></span>
+                            <span id="modal-duration"></span>
+                        </div>
+                        <p id="modal-description"></p>
+                        <div class="modal-actions">
+                            <button class="hero-btn play-btn">
+                                <i class="fas fa-play"></i> Lecture
+                            </button>
+                            <button class="hero-btn info-btn">
+                                <i class="fas fa-plus"></i> Ma liste
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="logo">
+            <i class="fas fa-play-circle"></i>
+            <span>BABYFLIX</span>
+        </div>
+        <div class="footer-links">
+            <a href="#" class="footer-link">Accueil</a>
+            <a href="#" class="footer-link">Séries</a>
+            <a href="#" class="footer-link">Films</a>
+            <a href="#" class="footer-link">Nouveautés</a>
+            <a href="#" class="footer-link">Ma liste</a>
+            <a href="#" class="footer-link">Centre d'aide</a>
+            <a href="#" class="footer-link">Contact</a>
+            <a href="#" class="footer-link">Conditions d'utilisation</a>
+            <a href="#" class="footer-link">Confidentialité</a>
+        </div>
+        <div class="copyright">
+            &copy; 2024 BlueFlix. Ceci est une démonstration à des fins éducatives.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
